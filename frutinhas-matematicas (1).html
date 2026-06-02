@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frutinhas Matemáticas — 5º Ano</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gd: #085041; --gm: #1D9E75; --gl: #E1F5EE; --gp: #f0fbf7;
+    --text: #1a2e25; --tl: #4a7060;
+    --r: 18px; --rl: 28px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: #f0fbf7; color: var(--text); min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 10% 20%, rgba(29,158,117,.10) 0%, transparent 70%),
+      radial-gradient(ellipse 500px 400px at 90% 80%, rgba(124,92,191,.08) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 300px at 60% 10%, rgba(245,200,66,.09) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* HEADER */
+  header { text-align: center; padding: 48px 0 32px; }
+  .fruit-strip { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+  .fruit-bubble { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 14px rgba(0,0,0,.10); animation: float 3s ease-in-out infinite; }
+  .fb1{background:#dcfce7;animation-delay:0s} .fb2{background:#fef9c3;animation-delay:.3s} .fb3{background:#fee2e2;animation-delay:.6s} .fb4{background:#fce7f3;animation-delay:.9s} .fb5{background:#ede9fe;animation-delay:1.2s} .fb6{background:#dbeafe;animation-delay:1.5s} .fb7{background:#fef3c7;animation-delay:1.8s}
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .tag-escola { display:inline-block; background:var(--gl); color:var(--gd); font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; border-radius:20px; padding:4px 16px; margin-bottom:14px; }
+  h1 { font-family:'Fredoka One',cursive; font-size:clamp(38px,8vw,68px); color:var(--gd); line-height:1.05; margin-bottom:10px; }
+  h1 span { color:var(--gm); }
+  .subtitle { font-size:clamp(14px,2.5vw,17px); color:var(--tl); max-width:520px; margin:0 auto; line-height:1.6; font-weight:600; }
+
+  /* DIVIDER */
+  .divider { display:flex; align-items:center; gap:16px; margin:44px 0 36px; }
+  .divider-line { flex:1; height:1.5px; background:rgba(29,158,117,.20); border-radius:2px; }
+  .divider-icon { font-size:20px; }
+  .section-title { font-family:'Fredoka One',cursive; font-size:26px; color:var(--gd); margin-bottom:18px; text-align:center; }
+
+  /* HOWTO */
+  .howto-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:36px; }
+  .howto-card { background:white; border-radius:var(--r); padding:20px 16px; border:1.5px solid rgba(29,158,117,.15); text-align:center; transition:border-color .2s,transform .2s; }
+  .howto-card:hover { border-color:var(--gm); transform:translateY(-2px); }
+  .howto-card .step-icon { font-size:28px; margin-bottom:8px; }
+  .howto-card h4 { font-size:14px; font-weight:800; color:var(--gd); margin-bottom:5px; }
+  .howto-card p { font-size:13px; color:var(--tl); line-height:1.5; font-weight:600; }
+
+  /* LEVEL CARDS */
+  .levels-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:36px; }
+  .level-card { border-radius:var(--r); padding:22px 18px; position:relative; overflow:hidden; transition:transform .2s,box-shadow .2s; }
+  .level-card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,.11); }
+  .lc1{background:#dcfce7} .lc2{background:#fef9c3} .lc3{background:#fee2e2} .lc4{background:#ede9fe}
+  .level-card .lc-icon { font-size:34px; margin-bottom:8px; display:block; }
+  .level-card .lc-label { font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; opacity:.6; margin-bottom:3px; }
+  .lc1 .lc-label{color:#166534} .lc2 .lc-label{color:#854d0e} .lc3 .lc-label{color:#991b1b} .lc4 .lc-label{color:#4c1d95}
+  .level-card h3 { font-family:'Fredoka One',cursive; font-size:19px; margin-bottom:5px; }
+  .lc1 h3{color:#14532d} .lc2 h3{color:#713f12} .lc3 h3{color:#7f1d1d} .lc4 h3{color:#3b0764}
+  .level-card p { font-size:13px; font-weight:600; line-height:1.5; opacity:.75; }
+  .lc1 p{color:#166534} .lc2 p{color:#854d0e} .lc3 p{color:#991b1b} .lc4 p{color:#4c1d95}
+  .level-card .lc-phases { position:absolute; top:13px; right:13px; font-size:11px; font-weight:800; background:rgba(255,255,255,.55); border-radius:20px; padding:2px 9px; }
+  .lc1 .lc-phases{color:#166534} .lc2 .lc-phases{color:#713f12} .lc3 .lc-phases{color:#7f1d1d} .lc4 .lc-phases{color:#3b0764}
+  .level-card .example { margin-top:9px; background:rgba(255,255,255,.50); border-radius:9px; padding:6px 11px; font-size:14px; font-weight:700; }
+  .lc1 .example{color:#14532d} .lc2 .example{color:#713f12} .lc3 .example{color:#7f1d1d} .lc4 .example{color:#3b0764}
+
+  /* INFO ROW */
+  .info-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  @media(max-width:560px){.info-row{grid-template-columns:1fr}}
+  .info-card { background:white; border-radius:var(--r); padding:20px 18px; border:1.5px solid rgba(29,158,117,.12); }
+  .info-card h4 { font-family:'Fredoka One',cursive; font-size:18px; color:var(--gd); margin-bottom:11px; display:flex; align-items:center; gap:7px; }
+  .info-card ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+  .info-card li { font-size:13px; font-weight:600; color:var(--tl); display:flex; align-items:center; gap:8px; line-height:1.4; }
+  .dot-green{width:9px;height:9px;background:#22c55e;border-radius:50%;flex-shrink:0}
+  .dot-red{width:9px;height:9px;background:#ef4444;border-radius:50%;flex-shrink:0}
+  .dot-gold{width:9px;height:9px;background:#F5C842;border-radius:50%;flex-shrink:0}
+  .stars-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .star-badge { display:flex; align-items:center; gap:5px; background:#fef9c3; border-radius:20px; padding:4px 12px; font-size:12px; font-weight:700; color:#713f12; }
+
+  /* SKILLS */
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:11px; margin-bottom:36px; }
+  .skill-chip { background:white; border-radius:var(--r); padding:15px 12px; text-align:center; border:1.5px solid rgba(29,158,117,.15); transition:border-color .2s,transform .2s; }
+  .skill-chip:hover { border-color:var(--gm); transform:translateY(-2px); }
+  .skill-chip .sk-icon { font-size:24px; margin-bottom:5px; }
+  .skill-chip p { font-size:12px; font-weight:700; color:var(--gd); line-height:1.3; }
+
+  /* ── JOGO ── */
+  #jogo-container {
+    background: white;
+    border-radius: var(--rl);
+    border: 2px solid rgba(29,158,117,.20);
+    box-shadow: 0 20px 60px rgba(29,158,117,.12), 0 4px 12px rgba(0,0,0,.06);
+    overflow: hidden;
+    margin: 8px 0 40px;
+  }
+  .game-topbar {
+    background: var(--gd); padding: 11px 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .dot-bar { display:flex; gap:6px; }
+  .dot-bar span { width:12px; height:12px; border-radius:50%; display:block; }
+  .db-r{background:#ff5f57} .db-y{background:#febc2e} .db-g{background:#28c840}
+  .topbar-title { font-family:'Fredoka One',cursive; color:rgba(255,255,255,.75); font-size:14px; margin-left:6px; }
+  .game-inner { padding: 20px 20px 24px; }
+
+  /* tela intro do jogo */
+  #g-intro { text-align:center; padding:2rem 1rem; }
+  #g-intro .fi-fruits { font-size:36px; letter-spacing:6px; margin-bottom:1rem; }
+  #g-intro .fi-tag { display:inline-block; background:var(--gl); color:var(--gd); font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; border-radius:20px; padding:3px 13px; margin-bottom:12px; }
+  #g-intro h2 { font-family:'Fredoka One',cursive; font-size:clamp(24px,5vw,38px); color:var(--gd); margin-bottom:.4rem; }
+  #g-intro .fi-sub { font-size:14px; color:var(--tl); font-weight:600; margin-bottom:1.2rem; line-height:1.6; max-width:420px; margin-left:auto; margin-right:auto; }
+  .fi-lv-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; max-width:440px; margin:0 auto 1.5rem; }
+  .fi-lv { background:#f0fbf7; border:1.5px solid rgba(29,158,117,.2); border-radius:12px; padding:.65rem .9rem; font-size:12px; font-weight:700; color:var(--tl); text-align:left; line-height:1.5; }
+  .fi-lv strong { display:block; color:var(--gd); font-size:13px; margin-bottom:2px; }
+  .g-btn-play { background:var(--gm); color:white; border:none; border-radius:50px; padding:.8rem 2.4rem; font-family:'Fredoka One',cursive; font-size:20px; cursor:pointer; box-shadow:0 4px 20px rgba(29,158,117,.35); transition:transform .1s,box-shadow .15s; }
+  .g-btn-play:hover { transform:scale(1.04); box-shadow:0 8px 28px rgba(29,158,117,.45); }
+
+  /* HUD */
+  #g-hud { display:flex; justify-content:space-between; align-items:center; background:#f0fbf7; border-radius:13px; padding:.6rem 1rem; margin-bottom:.7rem; flex-wrap:wrap; gap:6px; }
+  .g-hi { display:flex; flex-direction:column; align-items:center; }
+  .g-hl { font-size:10px; color:var(--tl); text-transform:uppercase; letter-spacing:1px; font-weight:700; }
+  .g-hv { font-size:19px; font-weight:800; color:var(--gd); }
+  .g-hlvl { font-size:11px; color:var(--tl); background:var(--gl); border-radius:20px; padding:2px 10px; font-weight:800; }
+
+  .g-prog-wrap { background:#e5e7eb; border-radius:20px; height:6px; margin-bottom:.7rem; overflow:hidden; }
+  .g-prog { height:100%; background:var(--gm); border-radius:20px; transition:width .4s; }
+
+  /* Área da questão */
+  #g-qa { background:#f0fbf7; border-radius:14px; padding:1.4rem 1.2rem; text-align:center; margin-bottom:.8rem; min-height:165px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; }
+  .g-pbadge { background:var(--gl); color:var(--gd); font-size:11px; font-weight:800; border-radius:20px; padding:3px 12px; letter-spacing:.5px; }
+  .g-eq { font-size:21px; font-weight:800; color:var(--text); line-height:1.5; }
+  .g-eq.sec { font-size:17px; color:var(--tl); font-weight:700; }
+  .g-ask { font-size:14px; font-weight:800; color:var(--gd); background:var(--gl); border-radius:9px; padding:5px 15px; margin-top:3px; }
+
+  /* Input + botão */
+  #g-ar { display:flex; gap:9px; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:.6rem; }
+  #g-ai { font-size:22px; font-weight:800; border:2.5px solid #d1d5db; border-radius:10px; padding:.4rem .8rem; width:100px; text-align:center; background:white; color:var(--text); outline:none; transition:border-color .2s; font-family:'Nunito',sans-serif; }
+  #g-ai:focus { border-color:var(--gm); }
+  #g-ai.correct { border-color:#22c55e; background:#dcfce7; color:#166534; }
+  #g-ai.wrong   { border-color:#ef4444; background:#fee2e2; color:#991b1b; }
+  .g-bc { background:var(--gm); color:white; border:none; border-radius:10px; padding:.55rem 1.4rem; font-size:15px; font-weight:800; cursor:pointer; transition:background .15s,transform .1s; font-family:'Nunito',sans-serif; }
+  .g-bc:hover { background:var(--gd); }
+  .g-bc:active { transform:scale(.97); }
+  .g-bc:disabled { background:#d1d5db; cursor:default; }
+  #g-fb { text-align:center; font-size:15px; font-weight:800; min-height:30px; padding:.35rem .7rem; border-radius:10px; transition:all .25s; }
+  #g-fb.correct { background:#dcfce7; color:#166534; }
+  #g-fb.wrong   { background:#fee2e2; color:#991b1b; }
+  .g-bn { display:none; margin:.7rem auto 0; background:var(--gm); color:white; border:none; border-radius:10px; padding:.5rem 1.8rem; font-size:14px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .g-bn:hover { background:var(--gd); }
+
+  /* Resultado */
+  #g-result { display:none; text-align:center; padding:2rem 1.2rem; }
+  #g-result h2 { font-family:'Fredoka One',cursive; font-size:22px; color:var(--gd); margin-bottom:1rem; }
+  .g-rstats { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:1.4rem; }
+  .g-rcard { background:#f0fbf7; border-radius:12px; padding:.9rem 1.2rem; min-width:110px; }
+  .g-rl { font-size:11px; color:var(--tl); font-weight:700; }
+  .g-rv { font-size:26px; font-weight:800; color:var(--gd); }
+  .g-sr { font-size:32px; margin-bottom:.8rem; }
+  .g-br { background:var(--gm); color:white; border:none; border-radius:10px; padding:.65rem 1.8rem; font-size:15px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .g-br:hover { background:var(--gd); }
+
+  /* PROFESSOR ACCORDION */
+  .prof-btn {
+    width:100%; display:flex; align-items:center; justify-content:space-between;
+    background:white; border:1.5px solid rgba(29,158,117,.25); border-radius:var(--r);
+    padding:15px 20px; cursor:pointer; font-family:'Nunito',sans-serif;
+    font-size:15px; font-weight:800; color:var(--gd); transition:background .2s,border-color .2s;
+    margin-top:36px;
+  }
+  .prof-btn:hover { background:var(--gl); border-color:var(--gm); }
+  .prof-arrow { font-size:18px; transition:transform .3s; }
+  #prof-content { display:none; padding-top:14px; }
+  .tip-box { background:linear-gradient(135deg,var(--gd) 0%,#0F6E56 100%); border-radius:var(--r); padding:24px 24px; color:white; margin-bottom:14px; }
+  .tip-box h4 { font-family:'Fredoka One',cursive; font-size:19px; margin-bottom:12px; display:flex; align-items:center; gap:7px; }
+  .tip-box ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .tip-box li { font-size:13px; font-weight:600; opacity:.9; display:flex; gap:8px; line-height:1.5; }
+  .tip-box li::before { content:'✦'; opacity:.6; flex-shrink:0; margin-top:1px; }
+
+  /* FOOTER */
+  footer { text-align:center; padding:32px 0 0; border-top:1.5px dashed rgba(29,158,117,.25); margin-top:36px; }
+  footer p { font-size:13px; font-weight:600; color:var(--tl); line-height:1.8; }
+  footer .made { font-size:15px; font-weight:800; color:var(--gm); }
+
+  @media(max-width:600px){ .levels-grid{grid-template-columns:1fr 1fr} .howto-grid{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="fruit-strip">
+      <div class="fruit-bubble fb1">🍇</div>
+      <div class="fruit-bubble fb2">🍐</div>
+      <div class="fruit-bubble fb3">🍎</div>
+      <div class="fruit-bubble fb4">🍓</div>
+      <div class="fruit-bubble fb5">🍉</div>
+      <div class="fruit-bubble fb6">🍌</div>
+      <div class="fruit-bubble fb7">🍒</div>
+    </div>
+    <div class="tag-escola">✦ 5º Ano · Ensino Fundamental ✦</div>
+    <h1>Frutinhas<br><span>Matemáticas</span></h1>
+    <p class="subtitle">Jogo de raciocínio lógico onde cada fruta esconde um número. Use a matemática para descobrir!</p>
+  </header>
+
+  <!-- COMO FUNCIONA -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">🧩</div><div class="divider-line"></div></div>
+  <div class="section-title">Como funciona o jogo?</div>
+  <div class="howto-grid">
+    <div class="howto-card"><div class="step-icon">🍎</div><h4>Cada fruta é um número</h4><p>As frutas representam valores desconhecidos que você precisa descobrir.</p></div>
+    <div class="howto-card"><div class="step-icon">🔢</div><h4>Use as equações</h4><p>As pistas estão nas contas. Resolva passo a passo e encontre o valor pedido.</p></div>
+    <div class="howto-card"><div class="step-icon">✍️</div><h4>Digite sua resposta</h4><p>Escreva o número no campo e clique em Confirmar ou pressione Enter.</p></div>
+    <div class="howto-card"><div class="step-icon">⚡</div><h4>Ganhe pontos!</h4><p>Acertos valem pontos. Responder mais rápido dá pontos extras!</p></div>
+  </div>
+
+  <!-- NÍVEIS -->
+  <div class="section-title">Os 4 níveis de dificuldade</div>
+  <div class="levels-grid">
+    <div class="level-card lc1"><span class="lc-phases">Fases 1–10</span><span class="lc-icon">🌱</span><div class="lc-label">Nível 1</div><h3>Uma variável</h3><p>Uma fruta, uma equação. Ideal para começar!</p><div class="example">🍇 + 🍇 = 10</div></div>
+    <div class="level-card lc2"><span class="lc-phases">Fases 11–20</span><span class="lc-icon">🌿</span><div class="lc-label">Nível 2</div><h3>Duas variáveis</h3><p>Duas frutas, duas equações para combinar.</p><div class="example">🍇 + 🍐 = 11<br>🍇 + 🍇 = 8</div></div>
+    <div class="level-card lc3"><span class="lc-phases">Fases 21–35</span><span class="lc-icon">🌳</span><div class="lc-label">Nível 3</div><h3>Três variáveis</h3><p>Três frutas encadeadas. Raciocínio em etapas!</p><div class="example">🍇+🍇=8<br>🍐+🍐=6<br>🍇+🍐+🍎=?</div></div>
+    <div class="level-card lc4"><span class="lc-phases">Fases 36–50</span><span class="lc-icon">🏆</span><div class="lc-label">Nível 4</div><h3>Desafio final</h3><p>Multiplicação e divisão entre frutas. Dois passos!</p><div class="example">🍎×3=15<br>🍊+🍊=8<br>🍎×🍊−🍓=?</div></div>
+  </div>
+
+  <!-- PONTUAÇÃO -->
+  <div class="info-row">
+    <div class="info-card">
+      <h4>✅ Feedback imediato</h4>
+      <ul>
+        <li><span class="dot-green"></span>Correto: campo fica verde com ✅</li>
+        <li><span class="dot-red"></span>Errado: campo fica vermelho ❌ e mostra a resposta certa</li>
+        <li><span class="dot-gold"></span>Segue para a próxima fase após ver o resultado</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>⭐ Pontuação e estrelas</h4>
+      <ul>
+        <li><span class="dot-gold"></span>Cada acerto vale 10 pontos + bônus por velocidade</li>
+        <li><span class="dot-gold"></span>Cronômetro registra o tempo total de jogo</li>
+      </ul>
+      <div class="stars-row" style="margin-top:10px;">
+        <div class="star-badge">⭐ Até 69%</div>
+        <div class="star-badge">⭐⭐ 70–89%</div>
+        <div class="star-badge">⭐⭐⭐ 90%+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HABILIDADES -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">📚</div><div class="divider-line"></div></div>
+  <div class="section-title">Habilidades desenvolvidas</div>
+  <div class="skills-grid">
+    <div class="skill-chip"><div class="sk-icon">🔣</div><p>Pensamento algébrico e noção de variável</p></div>
+    <div class="skill-chip"><div class="sk-icon">🔗</div><p>Raciocínio lógico encadeado</p></div>
+    <div class="skill-chip"><div class="sk-icon">➕</div><p>Adição, subtração, multiplicação e divisão</p></div>
+    <div class="skill-chip"><div class="sk-icon">🧠</div><p>Resolução de problemas em etapas</p></div>
+    <div class="skill-chip"><div class="sk-icon">⏱️</div><p>Agilidade e foco matemático</p></div>
+    <div class="skill-chip"><div class="sk-icon">🎯</div><p>Autonomia e autoavaliação</p></div>
+  </div>
+
+  <!-- ══════════════ JOGO ══════════════ -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">🎮</div><div class="divider-line"></div></div>
+
+  <div id="jogo-container">
+    <div class="game-topbar">
+      <div class="dot-bar"><span class="db-r"></span><span class="db-y"></span><span class="db-g"></span></div>
+      <span class="topbar-title">🍎 Frutinhas Matemáticas — 50 fases</span>
+    </div>
+    <div class="game-inner">
+
+      <!-- TELA INTRO -->
+      <div id="g-intro">
+        <div class="fi-fruits">🍇 🍐 🍎 🍊 🍓</div>
+        <div class="fi-tag">✦ 5º Ano — Raciocínio Lógico ✦</div>
+        <h2>Frutinhas Matemáticas</h2>
+        <p class="fi-sub">Cada fruta esconde um número. Use a lógica para descobrir! 50 fases esperando por você.</p>
+        <div class="fi-lv-cards">
+          <div class="fi-lv"><strong>Nível 1 · Fases 1–10</strong>1 fruta mistério</div>
+          <div class="fi-lv"><strong>Nível 2 · Fases 11–20</strong>2 frutas — 2 equações</div>
+          <div class="fi-lv"><strong>Nível 3 · Fases 21–35</strong>3 frutas encadeadas</div>
+          <div class="fi-lv"><strong>Nível 4 · Fases 36–50</strong>Desafio final!</div>
+        </div>
+        <button class="g-btn-play" onclick="gStart()">Jogar agora ▶</button>
+      </div>
+
+      <!-- TELA JOGO -->
+      <div id="g-screen" style="display:none;">
+        <div id="g-hud">
+          <div class="g-hi"><span class="g-hl">Pontos</span><span class="g-hv" id="g-sc">0</span></div>
+          <div class="g-hi"><span class="g-hl">Fase</span><span class="g-hv" id="g-ph">1/50</span></div>
+          <div class="g-hi"><span class="g-hl">Acertos</span><span class="g-hv" id="g-ht">0</span></div>
+          <div class="g-hi"><span class="g-hl">Tempo</span><span class="g-hv" id="g-tm">0:00</span></div>
+          <span class="g-hlvl" id="g-lv">Nível 1</span>
+        </div>
+        <div class="g-prog-wrap"><div class="g-prog" id="g-pg" style="width:2%"></div></div>
+        <div id="g-qa">
+          <span class="g-pbadge" id="g-pb">Fase 1</span>
+          <div id="g-qb"></div>
+        </div>
+        <div id="g-ar">
+          <input type="number" id="g-ai" placeholder="?" autocomplete="off" onkeydown="gKey(event)"/>
+          <button class="g-bc" id="g-bc" onclick="gCheck()">Confirmar ✓</button>
+        </div>
+        <div id="g-fb"></div>
+        <button class="g-bn" id="g-bn" onclick="gNext()">Próxima fase →</button>
+      </div>
+
+      <!-- TELA RESULTADO -->
+      <div id="g-result" style="display:none">
+        <div class="g-sr" id="g-sr">⭐⭐⭐</div>
+        <h2>Parabéns, você concluiu o jogo!</h2>
+        <div class="g-rstats">
+          <div class="g-rcard"><div class="g-rl">Pontuação</div><div class="g-rv" id="g-rs">0</div></div>
+          <div class="g-rcard"><div class="g-rl">Acertos</div><div class="g-rv" id="g-rh">0/50</div></div>
+          <div class="g-rcard"><div class="g-rl">Tempo</div><div class="g-rv" id="g-rt">0:00</div></div>
+        </div>
+        <button class="g-br" onclick="gRestart()">Jogar novamente 🔄</button>
+      </div>
+
+    </div><!-- /game-inner -->
+  </div><!-- /jogo-container -->
+
+  <!-- PROFESSOR (ACORDEÃO) -->
+  <button class="prof-btn" id="prof-toggle" onclick="toggleProf()">
+    <span>👩‍🏫 Informações para a(o) professora(o)</span>
+    <span class="prof-arrow" id="prof-arrow">▾</span>
+  </button>
+  <div id="prof-content">
+    <div class="tip-box">
+      <h4>📋 Sugestões de uso em sala</h4>
+      <ul>
+        <li>Utilize nos últimos 15–20 minutos da aula como atividade de revisão ou desafio extra.</li>
+        <li>Projete na lousa interativa para resolver as primeiras fases coletivamente antes de deixar os alunos jogarem individualmente.</li>
+        <li>Use o cronômetro como elemento motivador: incentive os alunos a baterem o próprio recorde.</li>
+        <li>Os Níveis 3 e 4 são ótimos para trabalhar em duplas, estimulando a argumentação matemática.</li>
+        <li>Peça que anotem o raciocínio no caderno antes de digitar a resposta — reforça a escrita matemática.</li>
+      </ul>
+    </div>
+    <div class="info-row">
+      <div class="info-card">
+        <h4>🎓 Alinhamento BNCC</h4>
+        <ul>
+          <li><span class="dot-gold"></span><strong>EF05MA09</strong> — Regularidades e padrões em sequências</li>
+          <li><span class="dot-gold"></span><strong>EF05MA04</strong> — Problemas com as quatro operações</li>
+          <li><span class="dot-gold"></span>Raciocínio algébrico elementar — transição para o 6º ano</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>💡 Adaptações possíveis</h4>
+        <ul>
+          <li><span class="dot-green"></span>Turmas avançadas: proponha criar equações com frutas.</li>
+          <li><span class="dot-green"></span>Reforço: use apenas os Níveis 1 e 2 em primeiro momento.</li>
+          <li><span class="dot-green"></span>Pode ser usado como tarefa de casa em dispositivo móvel.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="made">🍇 Frutinhas Matemáticas</p>
+    <p>Jogo de raciocínio lógico-matemático · 5º Ano do Ensino Fundamental<br>
+    50 fases · 4 níveis de dificuldade · Feedback imediato · Pontuação e cronômetro</p>
+    <p style="margin-top:8px;font-size:12px;opacity:.6;">Brusque, SC · 2026</p>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+const GP = [
+  {v:1,l:['🍇 + 🍇 = 10'],a:'Qual é o valor de 🍇?',r:5},
+  {v:1,l:['🍐 + 🍐 + 🍐 = 9'],a:'Qual é o valor de 🍐?',r:3},
+  {v:1,l:['🍎 × 3 = 12'],a:'Qual é o valor de 🍎?',r:4},
+  {v:1,l:['🍊 + 🍊 = 12'],a:'Qual é o valor de 🍊?',r:6},
+  {v:1,l:['🍓 × 4 = 28'],a:'Qual é o valor de 🍓?',r:7},
+  {v:1,l:['🍉 + 🍉 + 🍉 = 24'],a:'Qual é o valor de 🍉?',r:8},
+  {v:1,l:['🍌 × 5 = 10'],a:'Qual é o valor de 🍌?',r:2},
+  {v:1,l:['🍒 + 🍒 = 18'],a:'Qual é o valor de 🍒?',r:9},
+  {v:1,l:['🍍 × 4 = 16'],a:'Qual é o valor de 🍍?',r:4},
+  {v:1,l:['🥭 + 🥭 + 🥭 = 15'],a:'Qual é o valor de 🥭?',r:5},
+  {v:2,l:['🍇 + 🍐 = 11','🍇 + 🍇 = 8'],a:'Qual é o valor de 🍐?',r:7},
+  {v:2,l:['🍎 + 🍊 = 13','🍎 + 🍎 = 10'],a:'Qual é o valor de 🍊?',r:8},
+  {v:2,l:['🍓 + 🍉 = 15','🍉 + 🍉 = 14'],a:'Qual é o valor de 🍓?',r:8},
+  {v:2,l:['🍌 + 🍒 = 12','🍌 + 🍌 + 🍌 = 9'],a:'Qual é o valor de 🍒?',r:9},
+  {v:2,l:['🍇 + 🍎 = 14','🍎 + 🍎 = 8'],a:'Qual é o valor de 🍇?',r:10},
+  {v:2,l:['🍐 + 🍓 = 16','🍓 + 🍓 = 18'],a:'Qual é o valor de 🍐?',r:7},
+  {v:2,l:['🍊 + 🍌 = 10','🍌 × 3 = 12'],a:'Qual é o valor de 🍊?',r:6},
+  {v:2,l:['🍒 + 🍍 = 17','🍍 + 🍍 = 16'],a:'Qual é o valor de 🍒?',r:9},
+  {v:2,l:['🍉 + 🥭 = 13','🥭 × 4 = 8'],a:'Qual é o valor de 🍉?',r:11},
+  {v:2,l:['🍇 + 🍒 = 15','🍇 × 3 = 18'],a:'Qual é o valor de 🍒?',r:9},
+  {v:3,l:['🍇 + 🍇 = 8','🍐 + 🍐 = 6','🍇 + 🍐 + 🍎 = 13'],a:'Qual é o valor de 🍎?',r:6},
+  {v:3,l:['🍎 × 3 = 12','🍊 + 🍊 = 10','🍎 + 🍊 + 🍓 = 14'],a:'Qual é o valor de 🍓?',r:5},
+  {v:3,l:['🍉 + 🍉 = 14','🍌 × 4 = 12','🍉 + 🍌 + 🍒 = 16'],a:'Qual é o valor de 🍒?',r:6},
+  {v:3,l:['🍒 + 🍒 + 🍒 = 18','🍍 × 2 = 8','🍒 + 🍍 + 🥭 = 15'],a:'Qual é o valor de 🥭?',r:3},
+  {v:3,l:['🍇 × 2 = 10','🍐 + 🍐 + 🍐 = 9','🍇 + 🍐 − 🍎 = 5'],a:'Qual é o valor de 🍎?',r:3},
+  {v:3,l:['🍊 + 🍊 = 8','🍓 × 3 = 18','🍊 + 🍓 − 🍉 = 4'],a:'Qual é o valor de 🍉?',r:10},
+  {v:3,l:['🍌 + 🍌 = 6','🍒 + 🍒 = 14','🍌 + 🍒 − 🍍 = 8'],a:'Qual é o valor de 🍍?',r:2},
+  {v:3,l:['🍍 × 3 = 15','🥭 + 🥭 = 4','🍍 + 🥭 − 🍇 = 5'],a:'Qual é o valor de 🍇?',r:4},
+  {v:3,l:['🍐 + 🍐 = 16','🍎 × 2 = 10','🍐 + 🍎 + 🍊 = 20'],a:'Qual é o valor de 🍊?',r:7},
+  {v:3,l:['🍓 × 4 = 20','🍉 + 🍉 + 🍉 = 9','🍓 + 🍉 − 🍌 = 5'],a:'Qual é o valor de 🍌?',r:4},
+  {v:3,l:['🍒 × 2 = 12','🍍 + 🍍 = 10','🍒 × 🍍 − 🥭 = 25'],a:'Qual é o valor de 🥭?',r:5},
+  {v:3,l:['🍇 + 🍇 + 🍇 = 12','🍐 × 3 = 9','🍇 × 🍐 + 🍎 = 14'],a:'Qual é o valor de 🍎?',r:2},
+  {v:3,l:['🍊 × 2 = 14','🍓 + 🍓 + 🍓 = 12','🍊 − 🍓 + 🍉 = 7'],a:'Qual é o valor de 🍉?',r:4},
+  {v:3,l:['🍌 × 4 = 20','🍒 + 🍒 = 6','🍌 + 🍒 + 🍍 = 14'],a:'Qual é o valor de 🍍?',r:6},
+  {v:3,l:['🥭 × 3 = 18','🍇 + 🍇 = 10','🥭 + 🍇 − 🍐 = 8'],a:'Qual é o valor de 🍐?',r:7},
+  {v:4,l:['🍇 + 🍇 = 10','🍐 + 🍐 = 12','🍇 + 🍐 + 🍎 = 14'],a:'Qual é o valor de 🍎?',r:3},
+  {v:4,l:['🍎 × 3 = 15','🍊 + 🍊 = 8','🍎 × 🍊 − 🍓 = 11'],a:'Qual é o valor de 🍓?',r:9},
+  {v:4,l:['🍉 + 🍉 = 16','🍌 × 3 = 9','🍉 ÷ 🍌 + 🍒 = 6'],a:'Qual é o valor de 🍒?',r:3},
+  {v:4,l:['🍒 + 🍒 + 🍒 = 21','🍍 × 2 = 14','🍒 + 🍍 − 🥭 = 8'],a:'Qual é o valor de 🥭?',r:6},
+  {v:4,l:['🍇 × 4 = 20','🍐 + 🍐 + 🍐 = 12','(🍇 + 🍐) × 🍎 = 27'],a:'Qual é o valor de 🍎?',r:3},
+  {v:4,l:['🍊 + 🍊 = 18','🍓 × 3 = 9','🍊 ÷ 🍓 + 🍉 = 7'],a:'Qual é o valor de 🍉?',r:4},
+  {v:4,l:['🍌 × 2 = 8','🍒 + 🍒 = 18','🍌 + 🍒 + 🍍 = 20'],a:'Qual é o valor de 🍍?',r:7},
+  {v:4,l:['🍍 + 🍍 = 10','🥭 × 4 = 12','🍍 × 🥭 − 🍇 = 7'],a:'Qual é o valor de 🍇?',r:8},
+  {v:4,l:['🍐 × 3 = 18','🍎 + 🍎 = 10','(🍐 − 🍎) × 🍊 = 6'],a:'Qual é o valor de 🍊?',r:6},
+  {v:4,l:['🍓 + 🍓 + 🍓 = 24','🍉 × 2 = 10','🍓 ÷ 🍉 + 🍌 = 5'],a:'Qual é o valor de 🍌?',r:4},
+  {v:4,l:['🍒 × 3 = 15','🍍 + 🍍 = 8','🍒 + 🍍 − 🥭 = 5'],a:'Qual é o valor de 🥭?',r:8},
+  {v:4,l:['🍇 + 🍇 = 14','🍐 × 3 = 9','🍇 × 🍐 − 🍎 = 16'],a:'Qual é o valor de 🍎?',r:5},
+  {v:4,l:['🍊 × 4 = 24','🍓 + 🍓 + 🍓 = 15','🍊 + 🍓 − 🍉 = 6'],a:'Qual é o valor de 🍉?',r:11},
+  {v:4,l:['🍌 + 🍌 = 12','🍒 × 3 = 18','🍌 × 🍒 ÷ 🍍 = 9'],a:'Qual é o valor de 🍍?',r:4},
+  {v:4,l:['🥭 + 🥭 + 🥭 = 18','🍇 × 2 = 12','(🥭 + 🍇) × 🍐 = 24'],a:'Qual é o valor de 🍐?',r:2},
+];
+
+const LN = {1:'Nível 1 — Uma variável',2:'Nível 2 — Duas variáveis',3:'Nível 3 — Três variáveis',4:'Nível 4 — Desafio final'};
+let gCp=0, gSc=0, gHt=0, gTs=0, gTi=null;
+
+function gFmt(s){ return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60); }
+
+function gStart(){
+  document.getElementById('g-intro').style.display = 'none';
+  document.getElementById('g-screen').style.display = 'block';
+  document.getElementById('g-result').style.display = 'none';
+  gCp=0; gSc=0; gHt=0; gTs=0;
+  clearInterval(gTi);
+  gTi = setInterval(function(){ gTs++; document.getElementById('g-tm').textContent = gFmt(gTs); }, 1000);
+  gLoad();
+}
+
+function gLoad(){
+  var p = GP[gCp];
+  document.getElementById('g-pb').textContent = 'Fase '+(gCp+1);
+  document.getElementById('g-ph').textContent = (gCp+1)+'/50';
+  document.getElementById('g-pg').style.width = ((gCp+1)/50*100)+'%';
+  document.getElementById('g-lv').textContent = LN[p.v]||'';
+  var b = document.getElementById('g-qb');
+  b.innerHTML = '';
+  for(var i=0;i<p.l.length;i++){
+    var d = document.createElement('div');
+    d.className = 'g-eq'+(i>0?' sec':'');
+    d.textContent = p.l[i];
+    b.appendChild(d);
+  }
+  var ask = document.createElement('div');
+  ask.className = 'g-ask';
+  ask.textContent = p.a;
+  b.appendChild(ask);
+  var ai = document.getElementById('g-ai');
+  ai.value=''; ai.className=''; ai.disabled=false;
+  document.getElementById('g-bc').disabled=false;
+  document.getElementById('g-fb').textContent=''; document.getElementById('g-fb').className='';
+  document.getElementById('g-bn').style.display='none';
+  document.getElementById('g-sc').textContent=gSc;
+  document.getElementById('g-ht').textContent=gHt;
+  ai.focus();
+}
+
+function gCheck(){
+  var v = parseInt(document.getElementById('g-ai').value);
+  if(isNaN(v)){ document.getElementById('g-fb').textContent='Digite um número!'; return; }
+  var r = GP[gCp].r;
+  document.getElementById('g-ai').disabled=true;
+  document.getElementById('g-bc').disabled=true;
+  if(v===r){
+    document.getElementById('g-ai').className='correct';
+    document.getElementById('g-fb').textContent='✅ Correto! Muito bem!';
+    document.getElementById('g-fb').className='correct';
+    gSc += 10 + Math.max(0, 5-Math.floor(gTs/30));
+    gHt++;
+  } else {
+    document.getElementById('g-ai').className='wrong';
+    document.getElementById('g-fb').textContent='❌ Errado! A resposta era '+r+'.';
+    document.getElementById('g-fb').className='wrong';
+  }
+  document.getElementById('g-sc').textContent=gSc;
+  document.getElementById('g-ht').textContent=gHt;
+  document.getElementById('g-bn').style.display='block';
+}
+
+function gNext(){
+  gCp++;
+  if(gCp>=50){ gEnd(); return; }
+  gLoad();
+}
+
+function gKey(e){
+  if(e.key==='Enter'){
+    if(!document.getElementById('g-bc').disabled) gCheck();
+    else gNext();
+  }
+}
+
+function gEnd(){
+  clearInterval(gTi);
+  document.getElementById('g-screen').style.display='none';
+  document.getElementById('g-result').style.display='block';
+  document.getElementById('g-rs').textContent=gSc;
+  document.getElementById('g-rh').textContent=gHt+'/50';
+  document.getElementById('g-rt').textContent=gFmt(gTs);
+  var pct=gHt/50;
+  document.getElementById('g-sr').textContent=pct>=.9?'⭐⭐⭐':pct>=.7?'⭐⭐':'⭐';
+}
+
+function gRestart(){
+  document.getElementById('g-result').style.display='none';
+  document.getElementById('g-screen').style.display='none';
+  document.getElementById('g-intro').style.display='block';
+}
+
+function toggleProf(){
+  var c = document.getElementById('prof-content');
+  var a = document.getElementById('prof-arrow');
+  var btn = document.getElementById('prof-toggle');
+  var open = c.style.display==='block';
+  c.style.display = open?'none':'block';
+  a.style.transform = open?'rotate(0deg)':'rotate(180deg)';
+  btn.style.background = open?'white':'var(--gl)';
+  btn.style.borderColor = open?'rgba(29,158,117,.25)':'var(--gm)';
+}
+// Ensure functions are globally accessible
+window.gStart = gStart;
+window.gLoad = gLoad;
+window.gCheck = gCheck;
+window.gNext = gNext;
+window.gKey = gKey;
+window.gEnd = gEnd;
+window.gRestart = gRestart;
+window.toggleProf = toggleProf;
+</script>
+</body>
+</html>
